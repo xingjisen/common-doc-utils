@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+*.log
+
+# Local generated files
+src/main/resources/output.docx
+src/main/resources/output.pdf
+
+# Local agent planning notes
+docs/superpowers/

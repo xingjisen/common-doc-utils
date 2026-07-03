@@ -223,6 +223,28 @@ public final class WordUtils {
         return renderFreemarkerTextToWordBytes(wordModePath, wordModeFile, wordData);
     }
 
+    /**
+     * 将一段普通文本写入简单的 Word 文档，并保存到指定文件。
+     *
+     * @param content Word 文档正文内容
+     * @param outputPath 生成后的 {@code .docx} 文件输出路径
+     * @throws IOException 输出文件写入失败时抛出
+     */
+    public static void writeTextToWordFile(String content, String outputPath) throws IOException {
+        Objects.requireNonNull(content, "content must not be null");
+        Objects.requireNonNull(outputPath, "outputPath must not be null");
+
+        Path output = Path.of(outputPath);
+        createParentDirectories(output);
+        try (OutputStream outputStream = Files.newOutputStream(output);
+             XWPFDocument document = new XWPFDocument()) {
+            XWPFParagraph paragraph = document.createParagraph();
+            XWPFRun run = paragraph.createRun();
+            run.setText(content);
+            document.write(outputStream);
+        }
+    }
+
     private static String renderFreemarkerText(String templateDirectory, String templateName,
                                                Map<String, Object> data)
             throws IOException, TemplateException {

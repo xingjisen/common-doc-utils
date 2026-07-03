@@ -146,6 +146,19 @@ WordUtils.renderFreemarkerTextToWordFile(
 FreeMarker rendering writes the rendered text into a simple Word document. For complex layouts,
 tables, images, or rich formatting, prefer a poi-tl `.docx` template.
 
+### Write plain text to a simple Word file
+
+Use this when no template is needed and the Word document only contains simple body text:
+
+```java
+import vip.smartxing.utils.WordUtils;
+
+WordUtils.writeTextToWordFile(
+        "This is test content.",
+        "target/simple.docx"
+);
+```
+
 ## Word To PDF
 
 ### Convert with LibreOffice

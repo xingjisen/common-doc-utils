@@ -148,6 +148,19 @@ WordUtils.renderFreemarkerTextToWordFile(
 FreeMarker 方法会把模板渲染结果作为纯文本写入一个简单 Word 文档。
 如果你需要复杂版式、表格、图片或富文本格式，建议使用 poi-tl 的 `.docx` 模板。
 
+### 直接写入普通文本生成 Word
+
+不需要模板，适合生成只有简单正文内容的 Word 文件：
+
+```java
+import vip.smartxing.utils.WordUtils;
+
+WordUtils.writeTextToWordFile(
+        "这是一段测试内容",
+        "target/simple.docx"
+);
+```
+
 ## Word 转 PDF
 
 ### 使用 LibreOffice 转换
